@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Laksh's Mock Analyser v3 — Premium</title>
+<link rel="stylesheet" href="styles.css" />
+<!-- Chart.js + zoom plugin -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@1.2.1/dist/chartjs-plugin-zoom.min.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <h2 id="brandName">Laksh's Mock Analyser</h2>
+      <div class="greet">YO whats good <span id="userNameDisplay">Laksh</span>, Gave another mock eh?</div>
+    </div>
+    <nav>
+      <button id="tabEntry" class="active">Scores Entry</button>
+      <button id="tabAnalytics">Analytics</button>
+      <button id="exportBtn">Export CSV</button>
+      <button id="resetAllBtn" class="danger">Reset Data</button>
+    </nav>
+    <div class="footer-note">Keep grinding — track, analyse, improve.</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="name-edit">
+        <label>Name</label>
+        <input id="userName" value="Laksh" />
+        <button id="saveNameBtn">Save</button>
+      </div>
+      <div class="controls">
+        <label>Show last</label>
+        <select id="limitSelect"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option><option value="all">All</option></select>
+        <button id="toggleTheme">Toggle Theme</button>
+      </div>
+    </header>
+
+    <section id="entrySection" class="panel">
+      <div class="panel-inner">
+        <h3>Add / Edit Mock</h3>
+        <div class="row">
+          <label>Exam</label>
+          <select id="examSelect"></select>
+          <label>Date</label>
+          <input type="date" id="mockDate" />
+        </div>
+
+        <div id="sectionsArea"></div>
+
+        <div class="row">
+          <label>Notes</label>
+          <input id="notes" placeholder="time management, question-type issues, actions" />
+        </div>
+        <div class="actions">
+          <button id="saveMock">Save Mock</button>
+          <button id="clearForm" class="muted">Clear</button>
+        </div>
+
+        <h4>Saved Mocks</h4>
+        <div id="mocksList" class="mocks-list"></div>
+      </div>
+    </section>
+
+    <section id="analyticsSection" class="panel hidden">
+      <div class="panel-inner">
+        <h3>Analytics Dashboard</h3>
+        <div class="stats-cards">
+          <div class="card"><div class="label">Mocks</div><div id="statMocks" class="value">0</div></div>
+          <div class="card"><div class="label">Avg Total</div><div id="statAvg" class="value">N/A</div></div>
+          <div class="card"><div class="label">Best Total</div><div id="statBest" class="value">N/A</div></div>
+          <div class="card"><div class="label">Consistency</div><div id="statCons" class="value">N/A</div></div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h4>Total Score Trend</h4>
+            <canvas id="trendChart"></canvas>
+            <div class="chart-controls">
+              <label>MA window</label><input type="number" id="maWindow" min="1" max="10" value="3" />
+              <button id="resetZoom" class="muted">Reset Zoom</button>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <h4>Section Averages</h4>
+            <canvas id="sectionBar"></canvas>
+            <div class="chart-controls">
+              <label>Exam</label><select id="examFilter"></select>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <h4>Selected Mock Accuracy</h4>
+            <select id="selectMockForPie"><option value=''>Select mock</option></select>
+            <canvas id="accuracyPie"></canvas>
+          </div>
+
+          <div class="chart-card">
+            <h4>Compare Two Mocks</h4>
+            <div class="row">
+              <select id="compA"></select>
+              <select id="compB"></select>
+            </div>
+            <canvas id="compareBar"></canvas>
+          </div>
+
+          <div class="chart-card full">
+            <h4>Section Heatmap (last 20)</h4>
+            <div id="heatmap" class="heatmap-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
